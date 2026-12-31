@@ -711,7 +711,7 @@ footer{max-width:1080px;margin:0 auto;padding:32px 24px;font-size:11px;color:#8a
   var bxConfMeta = {
     OFFICIAL: { cls: "bx-conf-official", label: "OFFICIAL（公式第二経路で照合済み）" },
     MULTI_SOURCE: { cls: "bx-conf-multi", label: "MULTI_SOURCE（独立ソースで照合済み）" },
-    SINGLE_SOURCE: { cls: "bx-conf-single", label: "SINGLE_SOURCE（外部出現ゼロ・要再確認）" }
+    SINGLE_SOURCE: { cls: "bx-conf-single", label: "SINGLE_SOURCE（取得元のみ・外部とは未照合）" }
   };
   function bxConfRow(b){
     var meta = bxConfMeta[b.confidence];
@@ -721,7 +721,7 @@ footer{max-width:1080px;margin:0 auto;padding:32px 24px;font-size:11px;color:#8a
       var n = (b.confidence_sources && b.confidence_sources.length) || 0;
       if(n){ h += ' <span class="bx-conf-none">照合ソース ' + n + "件</span>"; }
       if(b.confidence === "SINGLE_SOURCE"){
-        h += '<span class="bx-conf-warn">⚠ このビルドIDは取得元以外の外部ソースに一度も出現していません（外部出現ゼロ・要再確認）</span>';
+        h += '<span class="bx-conf-warn">⚠ このビルドIDは Google の配布ページだけで確認しています（ほかの情報源とは未照合）</span>';
       }
     }else{
       h += '<span class="bx-badge bx-conf-none">記載なし</span>';
