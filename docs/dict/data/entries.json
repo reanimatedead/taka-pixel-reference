@@ -17,7 +17,7 @@
       "17"
     ],
     "symptom": "上下スワイプの方向逆転、タップ無反応、入力の過剰認識/欠落がシステム全体で突発する。",
-    "cause": "Android 17 初期版のシステム側バグ。画面ハードの故障ではない。",
+    "cause": "Android 17 初期版のシステム側バグ。画面ハードの故障ではない。2026年9月更新（QPR1）で「拡大ショートカットON時に、速いスワイプが逆向きに動く」を公式修正。12月更新で「クイック設定と通知の画面がタッチに反応しない」を公式修正。それ以外のタップ無反応の修正は、6a〜9a では確認できない。",
     "workaround": [
       "アクセシビリティのトリプルタップ(拡大操作)をOFF",
       "Pixel Launcher のキャッシュ削除（設定→アプリ→Pixel Launcher→ストレージとキャッシュ）",
@@ -25,7 +25,7 @@
     ],
     "fix_status": "open",
     "first_seen": "2026-06",
-    "last_checked": "2026-07-24",
+    "last_checked": "2026-12-31",
     "verify_state": "VERIFIED",
     "sources": [
       {
@@ -39,6 +39,14 @@
       {
         "url": "https://www.androidcentral.com/apps-software/android-os/android-17-is-off-to-a-rough-start-with-new-pixel-touchscreen-complaints",
         "date": "2026-07-24"
+      },
+      {
+        "url": "https://support.google.com/pixelphone/thread/467705218/google-pixel-update-september-2026?hl=en",
+        "date": "2026-12-31"
+      },
+      {
+        "url": "https://support.google.com/pixelphone/thread/479958812/google-pixel-update-december-2026?hl=en",
+        "date": "2026-12-31"
       }
     ],
     "mechanism": {
@@ -72,7 +80,7 @@
       "17"
     ],
     "symptom": "5GからLTEへの落ち込み、モバイル接続不可、eSIM消滅。6a / 8a を含む広範な機種で報告。",
-    "cause": "Android 17 初期版のシステム側不具合。",
+    "cause": "Android 17 初期版のシステム側不具合。2026年9月更新（QPR1）で「モバイルネットワークにつながらない・途切れる」を公式修正（6月の問題と同じ物かは Google 未明言）。eSIM 消滅を名指しした修正は12月更新まで確認できない。",
     "workaround": [
       "機内モードON/OFF",
       "SIM再挿入",
@@ -81,7 +89,7 @@
     ],
     "fix_status": "open",
     "first_seen": "2026-06",
-    "last_checked": "2026-07-24",
+    "last_checked": "2026-12-31",
     "verify_state": "VERIFIED",
     "sources": [
       {
@@ -95,6 +103,14 @@
       {
         "url": "https://www.phonearena.com/news/after-installing-android-17-some-pixels-lose-5g_id181265",
         "date": "2026-07-24"
+      },
+      {
+        "url": "https://support.google.com/pixelphone/thread/467705218/google-pixel-update-september-2026?hl=en",
+        "date": "2026-12-31"
+      },
+      {
+        "url": "https://support.google.com/pixelphone/thread/479958812/google-pixel-update-december-2026?hl=en",
+        "date": "2026-12-31"
       }
     ],
     "layer": "modem_fw",
@@ -137,7 +153,7 @@
     ],
     "fix_status": "open",
     "first_seen": "2026-06",
-    "last_checked": "2026-11-01",
+    "last_checked": "2026-12-31",
     "verify_state": "UNVERIFIED",
     "sources": [
       {
@@ -155,11 +171,15 @@
       {
         "url": "https://www.androidauthority.com/android-17-wi-fi-3678670/",
         "date": "2026-11-01"
+      },
+      {
+        "url": "https://support.google.com/pixelphone/thread/479958812/google-pixel-update-december-2026?hl=en",
+        "date": "2026-12-31"
       }
     ],
     "layer": "framework",
     "mechanism": {
-      "text": "原因不明。Google の公式表明なし。IPv6 有効化で解決した例があるが単独原因ではない。2026年7〜10月の更新に直接の修正記載なし。",
+      "text": "原因不明。Google の公式表明なし。IPv6 有効化で解決した例があるが単独原因ではない。2026年7〜12月の更新に直接の修正記載なし（12月の Wi-Fi の修正は、会社・学校の Wi-Fi が対象）。",
       "confidence": "unknown"
     },
     "diagram": "flowchart TD\n  A[\"Android 17 更新\"] --> B[\"原因不明（Google 未公表）\"]\n  B --> C[\"Wi-Fi接続時のみ一部アプリが通信不可\"]\n  C --> D[\"IPv6 有効化で解決する環境あり＝単独原因ではない\"]",
@@ -1709,25 +1729,36 @@
     "affected_os": [
       "17"
     ],
-    "symptom": "ホーム画面のウィジェットが消失し、再配置もできない。2026年7月更新（CP2A.260705.006）適用後も未修正の報告。7月更新で修正された色・コントラスト異常（PXD-0039）とは別の事象。",
-    "cause": "原因未確定。Android 17 更新後に報告。",
+    "symptom": "ホーム画面のウィジェットが消失し、再配置もできない。仕事用プロファイルを使う端末で報告。7月更新で修正された色・コントラスト異常（PXD-0039）とは別の事象。",
+    "cause": "仕事用プロファイルに関わるシステム側の不具合と Google が認めた。2026年9月更新（QPR1・CP3A.260905.009）の公式の修正一覧に「再起動後にウィジェットが消えることがある問題」の修正が載っている。",
     "workaround": [
-      "確実な回避策は未確認。端末再起動・Pixel Launcher のキャッシュ削除を試す（暫定対処・自己責任）",
-      "改善しない場合は修正パッチ待ち"
+      "2026年9月更新（CP3A.260905.009）以降へ更新"
     ],
-    "fix_status": "open",
+    "fix_status": "patched",
     "first_seen": "2026-07",
-    "last_checked": "2026-07-30",
-    "verify_state": "UNVERIFIED",
-    "sources": [],
+    "last_checked": "2026-12-31",
+    "verify_state": "VERIFIED",
+    "sources": [
+      {
+        "url": "https://support.google.com/pixelphone/thread/467705218/google-pixel-update-september-2026?hl=en",
+        "date": "2026-12-31"
+      },
+      {
+        "url": "https://9to5google.com/2026/06/18/google-pixel-android-17-update-widgets/",
+        "date": "2026-12-31"
+      }
+    ],
     "build_link": {
       "first_seen": {
         "build_id": "CP2A.260605.012",
         "confidence": "estimated"
       },
-      "still_open_as_of": "CP2A.260705.006"
+      "fixed_in": {
+        "build_id": "CP3A.260905.009",
+        "confidence": "official"
+      }
     },
-    "evidence_level": "REPORTED_ONLY"
+    "evidence_level": "OFFICIAL"
   },
   {
     "id": "PXD-0044",
@@ -1747,16 +1778,21 @@
       "17"
     ],
     "symptom": "Android 17 更新後にゲームアプリの動作が不安定になる（カクつき・フレーム低下・強制終了の報告）。2026年7月更新（CP2A.260705.006）適用後も未修正の報告。",
-    "cause": "原因未確定。Android 17 更新後に報告。",
+    "cause": "原因未確定。Android 17 更新後に報告。2026年9月更新（QPR1）で「ゲームのカクつき・フレーム低下・発熱」を公式修正（同じ原因かは未公表）。ゲームが開く時に落ちる件の修正は、Pixel 10 系と 10a だけが対象。",
     "workaround": [
       "確実な回避策は未確認。ゲームアプリの更新・端末再起動を試す（暫定対処・自己責任）",
       "改善しない場合は修正パッチ待ち"
     ],
     "fix_status": "open",
     "first_seen": "2026-07",
-    "last_checked": "2026-07-30",
+    "last_checked": "2026-12-31",
     "verify_state": "UNVERIFIED",
-    "sources": [],
+    "sources": [
+      {
+        "url": "https://support.google.com/pixelphone/thread/467705218/google-pixel-update-september-2026?hl=en",
+        "date": "2026-12-31"
+      }
+    ],
     "build_link": {
       "first_seen": {
         "build_id": "CP2A.260605.012",

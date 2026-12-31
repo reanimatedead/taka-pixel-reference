@@ -146,7 +146,7 @@ pre .c{color:#8FA894}
   <div class="eyebrow">Personal Reference — Pixel specifications</div>
   <h1>Pixelの諸元</h1>
   <p class="lede">Pixel a シリーズ、標準モデル、Pro / Pro XL、Fold 系のスペック・サポート期限・公式ヘルプ・電話/Gmail 機能・OS別不具合・トラブルシューティングを 1 ページに集約。判断基準は「今日、その端末を安全に使えるか」。</p>
-  <p class="updated">last verified: 2026-11-01 / 出典: Google 公式ヘルプ + Google ストア + Android Factory Images / Full OTA Images</p>
+  <p class="updated">last verified: 2026-11-01（サポート期限・Android 17 の修正状況・ビルド番号は 2026-12-31）/ 出典: Google 公式ヘルプ + Google ストア + Android Factory Images / Full OTA Images</p>
 </header>
 
 <nav aria-label="ページ内リンク">
@@ -311,10 +311,10 @@ pre .c{color:#8FA894}
 
 <section id="support">
   <h2>サポート期限タイムライン</h2>
-  <p class="sec-note">縦の赤線 = 今日（2026年11月1日）。赤線より左で終わっているバーの端末は、セキュリティ更新が来ない＝メイン機・銀行/決済用途は不可。保証区分は 3 つ：<strong>5a以前 = 終了済み / 6a・7a = 5年 / 8a以降 = 7年</strong>。Pixel 11 系は公式期限表に掲載済み。期限は「米国 Google Store の販売開始月」が基準（日本の発売月ではない）。参考: 標準モデルの Pixel 6 / 6 Pro は 2026/10 で期限到達（2026年10月の更新が最終とみられる）。</p>
+  <p class="sec-note">縦の赤線 = 今日（<span id="today-date">2026年12月31日</span>）。赤線より左で終わっているバーの端末は、セキュリティ更新が来ない＝メイン機・銀行/決済用途は不可。保証区分は 3 つ：<strong>5a以前 = 終了済み / 6a・7a = 5年 / 8a以降 = 7年</strong>。Pixel 11 系は公式期限表に掲載済み。期限は「米国 Google Store の販売開始月」が基準（日本の発売月ではない）。参考: 標準モデルの Pixel 6 / 6 Pro は<strong>更新終了</strong>（Google の公式の期限表で「更新を受け取れない機種」に移動済み。2026-12-31 確認。最後の版は2026年12月配信の CP3A.261005.002.A2 で、中身のセキュリティパッチは 2026-10-05）。</p>
   <div class="timeline">
-    <div class="today-line" style="left:calc(122px + (100% - 142px) * 0.4881)"></div>
-    <div class="today-label" style="left:calc(122px + (100% - 142px) * 0.4881)">TODAY</div>
+    <div class="today-line" id="today-line" style="left:calc(122px + (100% - 142px) * 0.4998)"></div>
+    <div class="today-label" id="today-label" style="left:calc(122px + (100% - 142px) * 0.4998)">TODAY</div>
     <div class="tl-row"><div class="tl-name">4a<small>2020/8–2023/8</small></div><div class="tl-track"><div class="tl-bar eol" style="left:4.17%;width:21.43%"><span>EOL</span></div></div></div>
     <div class="tl-row"><div class="tl-name">4a (5G)<small>2020/10–2023/11</small></div><div class="tl-track"><div class="tl-bar eol" style="left:5.36%;width:22.02%"><span>EOL</span></div></div></div>
     <div class="tl-row"><div class="tl-name">5a (5G)<small>2021/8–2024/8</small></div><div class="tl-track"><div class="tl-bar eol" style="left:11.31%;width:21.43%"><span>EOL</span></div></div></div>
@@ -405,19 +405,20 @@ pre .c{color:#8FA894}
 
 <section id="os-bugs">
   <h2>OS別不具合マトリクス（Android 11 → 17）</h2>
-  <p class="sec-note">網羅は不可能な前提で、各OSの「定番症状 → 対策」のみ掲載。<span class="vstate v">VERIFIED</span> = 出典確認済み / <span class="vstate u">UNVERIFIED</span> = 要再確認。月例パッチ配信後にこのセクションを確認・追記する。last verified: 2026-11-01（最新配信: 2026年10月更新・パッチ 2026-10-05。11月分は未配信）</p>
+  <p class="sec-note">網羅は不可能な前提で、各OSの「定番症状 → 対策」のみ掲載。<span class="vstate v">VERIFIED</span> = 出典確認済み / <span class="vstate u">UNVERIFIED</span> = 要再確認。月例パッチ配信後にこのセクションを確認・追記する。last verified: Android 17 = 2026-12-31（最新配信: 2026年12月更新・パッチ 2026-12-05）/ Android 16 以前 = 2026-11-01</p>
 
   <details open>
     <summary><span><span class="ts-tag warn">A17</span>Android 17（2026/6/16〜）— 対象: 6a / 7a / 8a / 9a / 10a 全機種</span></summary>
     <div class="body">
-      <div class="alert-band">配信直後から深刻報告が多発した版。7月（CP2A.260705.006）・9月 QPR1（CP3A.260905.009、9/15配信）で多くが修正済み。最新は10月更新（6a / 7a: CP3A.261005.002.A1、8a / 9a / 10a: CP3A.261005.005）。<strong>6a / 7a は2026年8月の月例が配信されず、多くの修正が「Pixel 8 以降」限定</strong>なので、修正が自分の機種に入ったか確認する。QPR1 後のもたつき・電池悪化の報告あり <span class="vstate u">UNVERIFIED</span>。更新前フルバックアップ必須。</div>
+      <div class="alert-band">配信直後から深刻報告が多発した版。7月（CP2A.260705.006）・9月 QPR1（CP3A.260905.009、9/15配信）・11月 QPR2（CP4A.261105.040.A1、11/10配信）で多くが修正済み。2026-12-31 時点の最新は12月更新（6a / 7a / 8a / 9a: CP4A.261205.008.B2、10a: CP4A.261205.008.B4、12/2配信）。これより後の版は <a href="dict/">ビルド番号辞書</a>（月2回の自動更新）で確認する。<strong>6a / 7a は2026年8月の月例が配信されず、当時の多くの修正が「Pixel 8 以降」限定</strong>だった。11月・12月は 6a / 7a も対象。QPR1 後のもたつき・電池悪化の報告あり <span class="vstate u">UNVERIFIED</span>。更新前フルバックアップ必須。</div>
       <ul>
-        <li><strong>タッチ操作異常</strong> <span class="vstate v">VERIFIED</span> — スワイプ方向の逆転・タップ無反応・入力の過剰認識/欠落がシステム全体で突発。対策: ①アクセシビリティのトリプルタップ(拡大操作)をOFF ②Pixel Launcher のキャッシュ削除（設定→アプリ→Pixel Launcher→ストレージとキャッシュ）③改善なければ最新更新を適用。修正状況: 8月にタッチ無反応を修正（Pixel 10 系 / 10a のみ）、9月 QPR1 で「拡大ショートカットON時に速いスワイプで方向逆転」を全機種で修正 <span class="vstate v">VERIFIED</span>。6a〜9a のタップ無反応そのものの修正記載はなし。<em>画面故障と誤認して修理に出さない</em></li>
-        <li><strong>通信不能（5G→LTE落ち・モバイル接続不可・eSIM消滅）</strong> <span class="vstate v">VERIFIED</span> — 6a / 8a を含む広範な機種で報告。対策: 機内モードON/OFF → SIM再挿入 → ネットワーク設定リセット。eSIM消滅時は端末側で復旧不可のケースがありキャリア窓口で再発行。修正状況: 9月 QPR1 に「モバイルネットワークに接続できない／途切れる」修正あり（6月の問題と同一かは Google 未明言）。eSIM 消滅を名指しした修正は未確認</li>
-        <li><strong>Wi-Fi接続時のみ一部アプリが通信不可</strong> <span class="vstate u">UNVERIFIED</span> — 6月に複数報道あり。<em>旧記載の「仕事用プロファイルのバグと Google が公式に認めた」は誤り</em>（その Google 発言はウィジェット消失バグについてのもの）。7〜10月の更新に直接の修正記載なし。暫定対策: ①スーパーバッテリーセーバーを一度ON→OFF ②対象アプリのキャッシュ削除+無効化→再有効化</li>
+        <li><strong>タッチ操作異常</strong> <span class="vstate v">VERIFIED</span> — スワイプ方向の逆転・タップ無反応・入力の過剰認識/欠落がシステム全体で突発。対策: ①アクセシビリティのトリプルタップ(拡大操作)をOFF ②Pixel Launcher のキャッシュ削除（設定→アプリ→Pixel Launcher→ストレージとキャッシュ）③改善なければ最新更新を適用。修正状況: 8月にタッチ無反応を修正（Pixel 10 系 / 10a のみ）、9月 QPR1 で「拡大ショートカットON時に速いスワイプで方向逆転」を全機種で修正 <span class="vstate v">VERIFIED</span>。12月に「クイック設定と通知の画面がタッチに反応しない」を 6a 以降の全機種で修正 <span class="vstate v">VERIFIED</span>。それ以外の 6a〜9a のタップ無反応は、12月まで修正記載なし。<em>画面故障と誤認して修理に出さない</em></li>
+        <li><strong>通信不能（5G→LTE落ち・モバイル接続不可・eSIM消滅）</strong> <span class="vstate v">VERIFIED</span> — 6a / 8a を含む広範な機種で報告。対策: 機内モードON/OFF → SIM再挿入 → ネットワーク設定リセット。eSIM消滅時は端末側で復旧不可のケースがありキャリア窓口で再発行。修正状況: 9月 QPR1 に「モバイルネットワークに接続できない／途切れる」修正あり（6月の問題と同一かは Google 未明言）。11月にも「通信の安定と通話の改善」あり（内容の説明なし）。eSIM 消滅を名指しした修正は12月まで未確認</li>
+        <li><strong>会社・学校の Wi-Fi（eduroam など）につながらない</strong> <span class="vstate v">VERIFIED</span> — 11月 QPR2 の後に報告が増えた。12月更新で公式修正（6a 以降の全機種）。ただし12月の更新後もつながらないという報告が残る <span class="vstate u">UNVERIFIED</span>。会社の Wi-Fi が要る端末は、更新前に同じ機種の状況を確認する</li>
+        <li><strong>Wi-Fi接続時のみ一部アプリが通信不可</strong> <span class="vstate u">UNVERIFIED</span> — 6月に複数報道あり。<em>旧記載の「仕事用プロファイルのバグと Google が公式に認めた」は誤り</em>（その Google 発言はウィジェット消失バグについてのもの）。7〜12月の更新に直接の修正記載なし（12月の Wi-Fi の修正は、上の会社・学校の Wi-Fi が対象）。暫定対策: ①スーパーバッテリーセーバーを一度ON→OFF ②対象アプリのキャッシュ削除+無効化→再有効化</li>
         <li><strong>再起動後にホーム画面のウィジェットが消える（仕事用プロファイル利用時）</strong> <span class="vstate v">VERIFIED</span> — Google が認め、9月 QPR1 で修正済み</li>
         <li><strong>再起動ループ・文鎮化</strong> <span class="vstate v">VERIFIED</span> — 初期化・本体交換に至る報告あり。7月更新（CP2A.260705.006）で「起動しない／ブートループ」修正済み <span class="vstate v">VERIFIED</span>。対策: 更新前フルバックアップ。発生時はリカバリーモード → OTA sideload → 復旧不可なら交換申請</li>
-        <li><strong>アプリが落ちる・起動しない</strong> <span class="vstate v">VERIFIED</span> — 7月更新（全機種）と9月 QPR1（Google アプリのクラッシュ）で修正。起動が「遅い」こと自体の修正記載・原因の一次情報はなし <span class="vstate u">UNVERIFIED</span></li>
+        <li><strong>アプリが落ちる・起動しない</strong> <span class="vstate v">VERIFIED</span> — 7月更新（全機種）と9月 QPR1（Google アプリのクラッシュ）で修正。11月 QPR2 で「動きが引っかかる・スクロールがなめらかでない」を修正 <span class="vstate v">VERIFIED</span>。アプリの起動が「遅い」こと自体の修正記載・原因の一次情報はなし <span class="vstate u">UNVERIFIED</span></li>
       </ul>
     </div>
   </details>
@@ -540,7 +541,7 @@ pre .c{color:#8FA894}
         <li><strong>発熱・電池持ち:</strong> Tensor G1 世代共通。優先ネットワークを4Gにすると改善する場合あり</li>
         <li><strong>通信が不安定:</strong> G1世代のモデム個体差。機内モードON/OFF → SIM再挿入 → ネットワークリセットの順で切り分け</li>
         <li><strong>電池の容量制限:</strong> 「バッテリー性能プログラム」対象個体は充電400回超で容量・充電速度を制限（375回で予告通知）。救済の無料交換は2026-07-08で終了 <span class="vstate v">VERIFIED</span></li>
-        <li><strong>期限:</strong> 2027年7月でアップデート終了。残り約9か月、買い替え計画を先に立てる</li>
+        <li><strong>期限:</strong> 2027年7月でアップデート終了。買い替え計画を先に立てる</li>
       </ul>
     </div>
   </details>
@@ -574,12 +575,12 @@ pre .c{color:#8FA894}
     <summary><span><span class="ts-tag">判断表</span>用途別・使ってよい世代の早見</span></summary>
     <div class="body">
       <ul>
-        <li><strong>銀行・決済・仕事アカウント:</strong> 6a以降のみ（＝更新が生きている端末のみ）。ただし6aは2027/7まで。標準モデルの Pixel 6 / 6 Pro は2026/10で期限到達</li>
+        <li><strong>銀行・決済・仕事アカウント:</strong> 6a以降のみ（＝更新が生きている端末のみ）。ただし6aは2027/7まで。標準モデルの Pixel 6 / 6 Pro は更新終了（2026年12月に公式表で確認）</li>
         <li><strong>検証・開発サブ機:</strong> 4a〜5aでも可（ネットワークは検証用に分離）</li>
         <li><strong>今買うならコスパ順:</strong> ① 型落ち9a（10a発売で値下がり中）② 10a ③ 中古7a（2028/5まで）</li>
-        <li><strong>買ってはいけない:</strong> 5a以前の中古全部（EOL）、6aの新規購入（残り約9か月）、Pixel 6 / 6 Pro（期限到達）</li>
+        <li><strong>買ってはいけない:</strong> 5a以前の中古全部（EOL）、6aの新規購入（2027年7月で更新終了）、Pixel 6 / 6 Pro（更新終了）</li>
         <li><strong>Fold系:</strong> 価格はaシリーズ約3台分。大画面が業務要件でない限り優先度は下げる（詳細は上のFold系セクション）</li>
-        <li><strong>今買った端末は即Android 17:</strong> 購入直後に最新の月例（2026年10月以降）が適用済みか必ず確認（上のA17ブロック参照）</li>
+        <li><strong>今買った端末は即Android 17:</strong> 購入直後に最新の月例（2026年12月以降）が適用済みか必ず確認（上のA17ブロック参照）</li>
       </ul>
     </div>
   </details>
@@ -649,7 +650,7 @@ adb reboot bootloader
 fastboot devices
 ./flash-all.sh     <span class="c"># 全データ消去して工場出荷状態に</span></pre>
       <p class="caveat">警告: ブートローダーアンロック（fastboot flashing unlock）は全データ消去に加え、アンロック中は Play Integrity の MEETS_DEVICE_INTEGRITY を満たさず、Google ウォレットのタッチ決済や銀行アプリが使えない場合がある <span class="vstate v">VERIFIED</span>（純正イメージを書いて再ロックすれば回復。再ロックでもデータは消える）。日本の決済アプリ個別の判定は <span class="vstate u">UNVERIFIED</span>。実施してよいのはEOL検証機（4a）のみ。メイン機では絶対に行わない。</p>
-      <p class="caveat"><strong>ARB（anti-rollback）該当機種の注意</strong> <span class="vstate v">VERIFIED</span>: ブートローダーの anti-rollback カウンタが増加したビルド以降を適用済みの機種では、それより前のビルドの sideload / Factory Image 書き込みで起動不能（両スロット不一致でハードブリック）に至る。該当ビルド — BP1A.250505.005（2025-05: Pixel 6/6 Pro/6a・8/8 Pro/8a、Android 15へ巻き戻し不可）/ CP1A.260505.005（2026-05: Pixel 10 / 10 Pro / 10 Pro XL / 10 Pro Fold、Android 16へ巻き戻し不可。同ビルドが配信された 10a は Google の警告対象外）。2026-11-01 時点で、これ以降（Android 17・Pixel 11 系）の新しい ARB 警告はなし。Google の公式手順: 新ビルドで初めて起動できたら、同じビルドの full OTA を sideload して両スロットを揃える。復旧作業前に <a href="dict/#bx-section">ビルド番号辞書（ビルド番号で引く）</a> で手元のビルドIDを検索し、ARB警告の有無を確認すること。</p>
+      <p class="caveat"><strong>ARB（anti-rollback）該当機種の注意</strong> <span class="vstate v">VERIFIED</span>: ブートローダーの anti-rollback カウンタが増加したビルド以降を適用済みの機種では、それより前のビルドの sideload / Factory Image 書き込みで起動不能（両スロット不一致でハードブリック）に至る。該当ビルド — BP1A.250505.005（2025-05: Pixel 6/6 Pro/6a・8/8 Pro/8a、Android 15へ巻き戻し不可）/ CP1A.260505.005（2026-05: Pixel 10 / 10 Pro / 10 Pro XL / 10 Pro Fold、Android 16へ巻き戻し不可。同ビルドが配信された 10a は Google の警告対象外）。2026-12-31 時点で、これ以降（Android 17・Pixel 11 系）の新しい ARB 警告はなし。Google の公式手順: 新ビルドで初めて起動できたら、同じビルドの full OTA を sideload して両スロットを揃える。復旧作業前に <a href="dict/#bx-section">ビルド番号辞書（ビルド番号で引く）</a> で手元のビルドIDを検索し、ARB警告の有無を確認すること。</p>
     </div>
   </details>
 
@@ -680,6 +681,19 @@ fastboot devices
 <footer>
   主な出典: Google Pixel ヘルプ「ソフトウェア アップデートが提供されるタイミング」(support.google.com/pixelphone/answer/4457705) / Google Pixel ハードウェア技術仕様 (support.google.com/pixelphone/answer/7158570) / Google ストア Pixel 11 シリーズ / Android Factory Images / Full OTA Images。Pixel 11 系のコードネームは Factory Image / Full OTA ページ（2026-11-01 取得）で確認。価格はGoogleストア税込価格。個人用リファレンス。
 </footer>
+
+<script>
+// 「今日」の赤線を毎回計算する（手書きの日付は必ず古くなるため。2026-12-31 修正）。横軸は 2020年〜2034年。
+(function(){
+  var d = new Date(), y = d.getFullYear();
+  var pos = (y + (d - new Date(y, 0, 1)) / (new Date(y + 1, 0, 1) - new Date(y, 0, 1)) - 2020) / 14;
+  if(!(pos >= 0 && pos <= 1)) return;
+  document.getElementById("today-date").textContent = y + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日";
+  ["today-line", "today-label"].forEach(function(id){
+    document.getElementById(id).style.left = "calc(122px + (100% - 142px) * " + pos.toFixed(4) + ")";
+  });
+})();
+</script>
 
 <script>
 (function(){

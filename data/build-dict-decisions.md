@@ -572,3 +572,30 @@ ota/images/bulletin を含まない検証用取得物が誤って最新スナッ
 
 ### 変更対象
 - scripts/parse_builds.py / scripts/read_ota_patch.py（新規）/ scripts/monthly_collect.sh / tests/test_new_builds.py（新規）/ tests/test_suffix_map.py / tests/test_suffix_fallback.py / data/ota-security-patch.json（新規）/ docs/dict/data/builds.json / status.json / docs/FROZEN.md
+
+## D-2026-12-31b — 「修正込み」の判定の誤りと、トップページの古い記述
+
+### 何が間違っていたか
+- 「ビルド番号で引く」は、修正ビルドより**配信日が後**なら「修正込み」と出していた。Pixel 11 の発売時の版（`CD1A.260618.001.*`。8月配信、中身は 6月・パッチ 2026-06-05）で、7月の修正 4 件が「修正込み」になっていた。
+- 別系統の問題もある。Pixel 11 の専用列 `CD1A` は 9月・10月の配信でも QPR1 ではなかった。日付が後というだけでは、メインラインの修正が入ったとは言えない。
+- トップページは「最新は10月更新」、Pixel 6 / 6 Pro は「期限到達（とみられる）」、「今日」の赤線は 11月1日のままだった。
+
+### 判断（バグ修正・データ訂正）
+- 「修正込み」は、メインライン列（`xP1A`〜`xP4A`）で、ビルドID の日付と security patch の両方が修正ビルド以降のときだけにした。それ以外は理由を画面に出し、従来の方針どおり安全側（未修正・未確認）に置く。
+  - 影響：`CD1A.*` 8 件で「修正込み」4 件 → 0 件。Pixel 11 にその不具合があったという意味ではなく、確認が取れないという意味。
+- PXD-0043（ウィジェット消失）を修正済みに変えた。9月の公式の修正一覧に載っている。PXD-0001 / 0002 / 0003 / 0044 は未修正のまま、公式に直った部分だけを書き足した。
+- Pixel 6 / 6 Pro は、公式の期限表（data/raw/2026-12-31/pixel-update-help.html）で「更新を受け取れない機種」に入ったことを確認し、更新終了にした。
+- 「今日」の赤線は毎回計算する。「残り約9か月」のような、日がたつと必ず古くなる書き方はやめた。
+- 日付を 2026-12-31 に進めたのは、実際に確かめた所（サポート期限・Android 17・ビルド番号・ARB 警告）だけ。機能の対応表・価格・Android 16 以前は 2026-11-01 のまま。
+- 先に `tests/test_build_lookup.mjs`（12 項目）を書き、直す前は 8/12、直した後は 12/12 を確認した。画面側の試験なので、自動収集（Python だけで動く）には入れない。画面か entries.json を直したときに `node tests/test_build_lookup.mjs` を動かす。
+
+### 出典
+- https://support.google.com/pixelphone/thread/467705218/google-pixel-update-september-2026?hl=en
+- https://support.google.com/pixelphone/thread/477214134/google-pixel-update-november-2026?hl=en
+- https://support.google.com/pixelphone/thread/479958812/google-pixel-update-december-2026?hl=en
+- https://support.google.com/pixelphone/answer/4457705?hl=en
+- https://www.androidauthority.com/google-pixel-december-update-wi-fi-fix-3743788/（12月更新後も会社 Wi-Fi が直らない報告）
+- https://www.techrepublic.com/article/news-pixel-11-second-september-update-android-17-qpr1/（Pixel 11 の9月の更新は QPR1 ではない）
+
+### 変更対象
+- docs/dict/index.html / docs/dict/data/entries.json / docs/index.html / docs/data/pixel-lineup.json / tests/test_build_lookup.mjs（新規）

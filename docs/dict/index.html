@@ -166,7 +166,7 @@ footer{max-width:1080px;margin:0 auto;padding:32px 24px;font-size:11px;color:#8a
   <div class="eyebrow">Pixel Defect Dictionary</div>
   <h1>不具合辞書 <span class="thin">/ 不具合 × 対処法</span></h1>
   <p class="lede">Pixel a シリーズ、標準モデル、Pro / Pro XL、Fold 系の既知不具合と対処法を、腐らない構造（データと表示の分離）で蓄積する辞書。Pixelの諸元ページの不具合項目を初期データとして収録。</p>
-  <p class="updated">data: ./data/ 配下の JSON を fetch して描画 / last verified: 2026-08-05</p>
+  <p class="updated">data: ./data/ 配下の JSON を fetch して描画 / last verified: 2026-08-05（ビルド番号と Android 17 の修正状況は 2026-12-31）</p>
 </header>
 
 <div class="criteria-wrap">
@@ -612,6 +612,16 @@ footer{max-width:1080px;margin:0 auto;padding:32px 24px;font-size:11px;color:#8a
     return null;
   }
 
+  // 配信日が後でも、中身が古いことがある（例: 新機種の発売時の版、終了機種だけの追加配信）。
+  // 修正が入ったと言えるのは、メインライン列（xP1A〜xP4A）で、ビルドID の日付と
+  // セキュリティパッチの両方が修正ビルド以降のときだけ。新機種の専用列（CD1A など）は
+  // 別系統なので断定しない（判断ログ D-2026-12-31b、tests/test_build_lookup.mjs）。
+  function bxContains(fb, b){
+    if(!/^[A-Z]P[1-4]A\./.test(b.build_id)) return false;
+    if(!fb.security_patch || !b.security_patch) return false;
+    return b.build_id.split(".")[1] >= fb.build_id.split(".")[1] && b.security_patch >= fb.security_patch;
+  }
+
   var bxCfLabel = {
     official: "official（公式確定）",
     inferred: "inferred（推定・出典に示唆あり）",
@@ -631,7 +641,7 @@ footer{max-width:1080px;margin:0 auto;padding:32px 24px;font-size:11px;color:#8a
   }
 
   // 3分類。normId = 大文字正規化済みの入力ID、inBuild = builds.json で完全一致したビルド（未収載なら null）。
-  // ① fixed_in が入力ビルドと一致、または release_date 比較で fixed_in ≤ 入力（厳密に前の場合のみ）。
+  // ① fixed_in が入力ビルドと一致、または fixed_in の配信が厳密に前で、かつ中身も新しい（bxContains）。
   // ② still_open_as_of が入力ビルド以降 / fixed_in が入力より新しい / 比較根拠なし（安全側）。
   // ③ build_link 省略（紐付け情報なし）。①+②+③ = 全件。
   function bxClassify(normId, inBuild){
@@ -655,12 +665,15 @@ footer{max-width:1080px;margin:0 auto;padding:32px 24px;font-size:11px;color:#8a
         }
         var fb = bxBuildById[String(fx.build_id).toUpperCase()];
         var c = (inBuild && fb) ? bxCmpDate(fb.release_date, inBuild.release_date) : null;
-        if(c !== null && c < 0){
-          r.reason = "修正ビルド " + fx.build_id + "（" + fb.release_date + "）がこのビルド（" + inBuild.release_date + "）より前 → 修正込み";
+        if(c !== null && c < 0 && bxContains(fb, inBuild)){
+          r.reason = "修正ビルド " + fx.build_id + "（" + fb.release_date + "）がこのビルド（" + inBuild.release_date + "）より前で、中身も新しい → 修正込み（推定: 同じ系統の後の版のため。Google の明記ではない）";
           fixed.push(r);
           return;
         }
-        if(c !== null && c > 0){
+        if(c !== null && c < 0){
+          r.reason = "修正ビルド " + fx.build_id + " より配信は後だが、修正が入った確認が取れない（このビルドの中身の日付: "
+            + inBuild.build_id.split(".")[1] + " / パッチ " + (inBuild.security_patch || "不明") + "）→ 安全側で未修正扱い";
+        }else if(c !== null && c > 0){
           r.reason = "修正ビルド " + fx.build_id + "（" + fb.release_date + "）がこのビルドより新しい → このビルドでは未修正";
         }else if(c === 0){
           r.reason = "修正ビルド " + fx.build_id + " と同日リリースで順序を確定できない → 安全側で未修正扱い";
@@ -777,10 +790,10 @@ footer{max-width:1080px;margin:0 auto;padding:32px 24px;font-size:11px;color:#8a
   }
 
   function bxRenderResult(cls){
-    var h = '<div class="bx-summary">① 修正済み ' + cls.fixed.length + "件 / ② 未修正 " + cls.open.length
+    var h = '<div class="bx-summary">① 修正済み ' + cls.fixed.length + "件 / ② 未修正・未確認 " + cls.open.length
       + "件 / ③ 不明 " + cls.unknown.length + "件（" + bxTotal + "件中）</div>";
     h += bxGroup("① このビルドで修正済み", cls.fixed);
-    h += bxGroup("② このビルドではまだ未修正", cls.open);
+    h += bxGroup("② まだ未修正、または修正の確認が取れない", cls.open);
     h += bxGroup("③ 不明（紐付け情報なし）", cls.unknown);
     return h;
   }
