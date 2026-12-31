@@ -599,3 +599,12 @@ ota/images/bulletin を含まない検証用取得物が誤って最新スナッ
 
 ### 変更対象
 - docs/dict/index.html / docs/dict/data/entries.json / docs/index.html / docs/data/pixel-lineup.json / tests/test_build_lookup.mjs（新規）
+
+## D-2026-12-31c — Android 16 の不具合 7 件のその後を確認
+
+- 7 件とも最終確認が 2026-07-24 のまま open だった。2025年6月〜2026年6月の公式の月例告知 13 本を全部読み、1 件ずつ照らした。
+- どれも patched にはしなかった。公式の修正が一部の機種だけ（0007・0009・0035）、症状の片方だけ（0009）、同じ原因か書かれていない（0006・0010・0036）ため。直った部分と対象機種は cause に書いた。
+- 0036 の対処から「Google提供のベータ復旧ツールを試す」を外した。9to5Google（2026-06-11）によると、案内された Android 17 QPR1 Beta 3 では直らず、Google の公式の案内はサポートへの連絡だった。
+- トップページの Android 16 の欄に、待機中の電池（0035）と再起動ループ（0036）を足した。
+- 出典：https://support.google.com/pixelphone/thread/{349745083, 355981577, 362911257, 368006132, 379076388, 386109819, 389367100, 401468923, 406938450, 410784164, 422905223, 431077516, 442096105}
+- 変更対象：docs/dict/data/entries.json / docs/index.html / docs/dict/index.html

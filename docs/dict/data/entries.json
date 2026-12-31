@@ -288,7 +288,7 @@
       "16"
     ],
     "symptom": "Wi-Fi が突発的に切断される。「接続済みだが通信不可」状態になる。",
-    "cause": "Android 16 のシステム側不具合。",
+    "cause": "Android 16 のシステム側不具合。Wi-Fi の安定の公式修正は、2025年7月（6a〜9 系）と12月（8 系だけ）に入った。この症状と同じ原因かは Google が書いていない。",
     "workaround": [
       "ネットワーク設定リセット",
       "Wi-Fi自動切替OFF",
@@ -297,12 +297,20 @@
     ],
     "fix_status": "open",
     "first_seen": "2025-06",
-    "last_checked": "2026-07-24",
+    "last_checked": "2026-12-31",
     "verify_state": "VERIFIED",
     "sources": [
       {
         "url": "https://www.phonearena.com/news/android-16-qpr3-beta-2-is-here-to-solve-your-pixel-charging-problems-and-more_id177342",
         "date": "2026-07-24"
+      },
+      {
+        "url": "https://support.google.com/pixelphone/thread/355981577?hl=en",
+        "date": "2026-12-31"
+      },
+      {
+        "url": "https://support.google.com/pixelphone/thread/389367100?hl=en",
+        "date": "2026-12-31"
       }
     ],
     "build_link": {
@@ -331,7 +339,7 @@
       "16"
     ],
     "symptom": "Android 16 更新後のバッテリー異常消費。6a 世代で顕著な報告。",
-    "cause": "Android 16 更新起因。更新直後は学習期間の影響も含む。",
+    "cause": "Android 16 更新起因。更新直後は学習期間の影響も含む。「電池が早く減る」の公式修正は2026年1月に入ったが、対象は 8 系以降で、6a / 7a は入っていない。6a は、充電400回で容量を下げる仕組み（バッテリー性能プログラム）も別にある。",
     "workaround": [
       "バッテリー使用状況で異常アプリを特定",
       "ライブ壁紙/常時表示を一時OFF",
@@ -339,7 +347,7 @@
     ],
     "fix_status": "open",
     "first_seen": "2025-06",
-    "last_checked": "2026-07-24",
+    "last_checked": "2026-12-31",
     "verify_state": "VERIFIED",
     "sources": [
       {
@@ -353,6 +361,14 @@
       {
         "url": "https://xdaforums.com/t/tensor-running-too-hot-fix-overheating-improve-battery-life-on-stock-android-no-custom-rom-no-custom-kernel-pixel-phones.4785321/",
         "date": "2026-07-24"
+      },
+      {
+        "url": "https://support.google.com/pixelphone/thread/401468923?hl=en",
+        "date": "2026-12-31"
+      },
+      {
+        "url": "https://support.google.com/pixelphone/answer/16340779?hl=en",
+        "date": "2026-12-31"
       }
     ],
     "layer": "modem_fw",
@@ -386,18 +402,22 @@
       "16"
     ],
     "symptom": "アプリの通知が届かなくなる。",
-    "cause": "更新時に「バッテリーの最適化」が自動で「制限あり」に変更される事例。",
+    "cause": "更新時に「バッテリーの最適化」が自動で「制限あり」に変更される事例。これとは別に「通知が出ないことがある」不具合は、2025年6月の更新で公式修正（6〜9 系）。",
     "workaround": [
       "設定→アプリ→対象アプリ→バッテリー→「制限なし」へ戻す"
     ],
     "fix_status": "open",
     "first_seen": "2025-06",
-    "last_checked": "2026-07-24",
+    "last_checked": "2026-12-31",
     "verify_state": "VERIFIED",
     "sources": [
       {
         "url": "https://support.google.com/pixelphone/thread/362205439/battery-optimisation-options-missing-in-android-16",
         "date": "2026-07-24"
+      },
+      {
+        "url": "https://support.google.com/pixelphone/thread/349745083?hl=en",
+        "date": "2026-12-31"
       }
     ],
     "layer": "framework",
@@ -431,7 +451,7 @@
       "16"
     ],
     "symptom": "戻る操作が無反応になる。画面がホワイトアウトする。",
-    "cause": "Android 16 のシステム側不具合。",
+    "cause": "Android 16 のシステム側不具合。戻る操作は、Google が「直した。次の更新で出す」と答え、2025年8月の公式一覧に「3ボタンとジェスチャーの操作の修正」（7〜9 系）が載った。画面が白くなる方の修正は、公式一覧に見つからない。",
     "workaround": [
       "保護フィルム感度確認",
       "ジェスチャー設定再確認",
@@ -439,12 +459,20 @@
     ],
     "fix_status": "open",
     "first_seen": "2025-06",
-    "last_checked": "2026-07-24",
+    "last_checked": "2026-12-31",
     "verify_state": "VERIFIED",
     "sources": [
       {
         "url": "https://android.gadgethacks.com/news/android-16-qpr3-beta-2-fixes-battery-drain-on-pixel/",
         "date": "2026-07-24"
+      },
+      {
+        "url": "https://support.google.com/pixelphone/thread/362911257?hl=en",
+        "date": "2026-12-31"
+      },
+      {
+        "url": "https://tech.yahoo.com/phones/articles/android-16s-back-button-bug-192959565.html",
+        "date": "2026-12-31"
       }
     ],
     "mechanism": {
@@ -477,16 +505,25 @@
       "16"
     ],
     "symptom": "省電力切替直後に位置情報が一時的にズレる。",
-    "cause": "未特定（Android 16 固有の一次ソース未確認）。",
+    "cause": "未特定（Android 16 固有の一次ソース未確認）。2026年4月に、主に Pixel 10 系で GPS が飛ぶ報告が増えた。2026年6月の更新で「通話中の GPS のずれ」を公式修正（10 系・10a）。省電力の切り替えとの関係は確認できない。",
     "workaround": [
       "高精度モード固定",
       "切替直後の測位を待つ"
     ],
     "fix_status": "open",
     "first_seen": "2025-06",
-    "last_checked": "2026-07-24",
+    "last_checked": "2026-12-31",
     "verify_state": "UNVERIFIED",
-    "sources": [],
+    "sources": [
+      {
+        "url": "https://support.google.com/pixelphone/thread/442096105?hl=en",
+        "date": "2026-12-31"
+      },
+      {
+        "url": "https://www.androidauthority.com/pixel-gps-glitches-3659132/",
+        "date": "2026-12-31"
+      }
+    ],
     "build_link": {
       "first_seen": {
         "build_id": "BP2A.250605.031.A2",
@@ -1401,14 +1438,14 @@
       "16"
     ],
     "symptom": "2026年3月以降、画面オフや機内モードでも電池消費が続く。GNSS（位置情報）モジュール起因のバッテリードレイン。",
-    "cause": "GNSSモジュールがスリープに入らず端末のDoze移行を阻害するため。GoogleはP1で認知しているが、GNSSが眠らない理由は非公開。",
+    "cause": "GNSSモジュールがスリープに入らず端末のDoze移行を阻害するため。Google は修正済みとして閉じた。入ったのは、10a と 9・10 系が2026年7月の更新（CP2A.260705.006）、8a と 9a が9月の更新（QPR1）。6a と 7a は対象に書かれていない。更新後も減りが変わらないという声が残る。",
     "workaround": [
-      "位置情報を使わない時間帯はOFFにして改善するか確認",
-      "修正パッチ待ち（2026年5月更新でも未修正）"
+      "10a は2026年7月以降、8a / 9a は2026年9月以降の更新を入れる",
+      "6a / 7a は、位置情報を使わない時間帯はOFFにして改善するか確認"
     ],
     "fix_status": "open",
     "first_seen": "2026-03",
-    "last_checked": "2026-07-24",
+    "last_checked": "2026-12-31",
     "verify_state": "VERIFIED",
     "sources": [
       {
@@ -1418,6 +1455,10 @@
       {
         "url": "https://piunikaweb.com/2026/05/06/pixel-may-update-battery-drain-bootloop/",
         "date": "2026-07-24"
+      },
+      {
+        "url": "https://9to5google.com/2026/07/30/google-pixel-battery-drain-fix-update-problems/",
+        "date": "2026-12-31"
       }
     ],
     "layer": "kernel",
@@ -1452,15 +1493,15 @@
       "16"
     ],
     "symptom": "2026年3〜5月の月例更新後に再起動ループ・文鎮化。Issue Tracker に約800件の報告。",
-    "cause": "原因非公開（Google認知あり）。A/Bパーティション・ブートローダー関連が疑われている。",
+    "cause": "原因非公開。Google は2026年6月に、3〜5月の更新の後に起きたと認めた。直す更新は示さず、サポートへの連絡を案内した。Android 17 の7月の更新（CP2A.260705.006）に「起動しない」の修正があるが、同じ物かは公表されていない。",
     "workaround": [
       "更新前にフルバックアップを取得",
-      "Google提供のベータ復旧ツールを試す",
-      "復旧しない場合は初期化または個別サポート対応"
+      "起きたら、初期化の前に Google のサポートへ連絡する（端末の状態で手順が変わる）",
+      "復旧しない場合は初期化（データは消える）または修理"
     ],
     "fix_status": "open",
     "first_seen": "2026-03",
-    "last_checked": "2026-07-24",
+    "last_checked": "2026-12-31",
     "verify_state": "VERIFIED",
     "sources": [
       {
@@ -1470,6 +1511,10 @@
       {
         "url": "https://android.gadgethacks.com/news/google-pixel-bootloop-issue-explained-fixes-risks-and-what-google-says/",
         "date": "2026-07-24"
+      },
+      {
+        "url": "https://9to5google.com/2026/06/11/google-pixel-updates-left-phones-useless-bootlooping-for-some-a-fix-is-now-in-sight/",
+        "date": "2026-12-31"
       }
     ],
     "mechanism": {

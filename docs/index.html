@@ -146,7 +146,7 @@ pre .c{color:#8FA894}
   <div class="eyebrow">Personal Reference — Pixel specifications</div>
   <h1>Pixelの諸元</h1>
   <p class="lede">Pixel a シリーズ、標準モデル、Pro / Pro XL、Fold 系のスペック・サポート期限・公式ヘルプ・電話/Gmail 機能・OS別不具合・トラブルシューティングを 1 ページに集約。判断基準は「今日、その端末を安全に使えるか」。</p>
-  <p class="updated">last verified: 2026-11-01（サポート期限・Android 17 の修正状況・ビルド番号は 2026-12-31）/ 出典: Google 公式ヘルプ + Google ストア + Android Factory Images / Full OTA Images</p>
+  <p class="updated">last verified: 2026-11-01（サポート期限・Android 16 と 17 の修正状況・ビルド番号は 2026-12-31）/ 出典: Google 公式ヘルプ + Google ストア + Android Factory Images / Full OTA Images</p>
 </header>
 
 <nav aria-label="ページ内リンク">
@@ -405,7 +405,7 @@ pre .c{color:#8FA894}
 
 <section id="os-bugs">
   <h2>OS別不具合マトリクス（Android 11 → 17）</h2>
-  <p class="sec-note">網羅は不可能な前提で、各OSの「定番症状 → 対策」のみ掲載。<span class="vstate v">VERIFIED</span> = 出典確認済み / <span class="vstate u">UNVERIFIED</span> = 要再確認。月例パッチ配信後にこのセクションを確認・追記する。last verified: Android 17 = 2026-12-31（最新配信: 2026年12月更新・パッチ 2026-12-05）/ Android 16 以前 = 2026-11-01</p>
+  <p class="sec-note">網羅は不可能な前提で、各OSの「定番症状 → 対策」のみ掲載。<span class="vstate v">VERIFIED</span> = 出典確認済み / <span class="vstate u">UNVERIFIED</span> = 要再確認。月例パッチ配信後にこのセクションを確認・追記する。last verified: Android 16・17 = 2026-12-31（最新配信: 2026年12月更新・パッチ 2026-12-05）/ Android 15 以前 = 2026-11-01</p>
 
   <details open>
     <summary><span><span class="ts-tag warn">A17</span>Android 17（2026/6/16〜）— 対象: 6a / 7a / 8a / 9a / 10a 全機種</span></summary>
@@ -427,11 +427,13 @@ pre .c{color:#8FA894}
     <summary><span><span class="ts-tag">A16</span>Android 16（2025/6〜）— 対象: 6a〜10a</span></summary>
     <div class="body">
       <ul>
-        <li><strong>Wi-Fi突発切断・「接続済みだが通信不可」</strong> <span class="vstate v">VERIFIED</span> — 対策: ネットワーク設定リセット → Wi-Fi自動切替OFF → プライベートDNS OFF → ルーター再起動の順で切り分け</li>
-        <li><strong>バッテリー異常消費（6a世代で顕著報告）</strong> <span class="vstate v">VERIFIED</span> — 6a は「バッテリー性能プログラム」で充電400回超の対象個体に容量・充電制限がかかる仕様（2025年7月〜。無料交換の救済は2026-07-08で終了）<span class="vstate v">VERIFIED</span>。故障と誤認しない。対策: バッテリー使用状況で異常アプリ特定・ライブ壁紙/常時表示を一時OFF・学習が落ち着くまで数日待つ</li>
+        <li><strong>Wi-Fi突発切断・「接続済みだが通信不可」</strong> <span class="vstate v">VERIFIED</span> — 対策: ネットワーク設定リセット → Wi-Fi自動切替OFF → プライベートDNS OFF → ルーター再起動の順で切り分け。修正状況: 公式の「Wi-Fi の安定」の修正は 2025年7月（6a〜9 系）と12月（8 系だけ） <span class="vstate v">VERIFIED</span>。同じ原因かは未公表</li>
+        <li><strong>バッテリー異常消費（6a世代で顕著報告）</strong> <span class="vstate v">VERIFIED</span> — 6a は「バッテリー性能プログラム」で充電400回超の対象個体に容量・充電制限がかかる仕様（2025年7月〜。無料交換の救済は2026-07-08で終了）<span class="vstate v">VERIFIED</span>。故障と誤認しない。対策: バッテリー使用状況で異常アプリ特定・ライブ壁紙/常時表示を一時OFF・学習が落ち着くまで数日待つ。修正状況: 2026年1月に「電池が早く減る」を公式修正したが、対象は 8 系以降で 6a / 7a は対象外 <span class="vstate v">VERIFIED</span></li>
         <li><strong>通知が届かない</strong> <span class="vstate v">VERIFIED</span> — 更新時に「バッテリーの最適化」が自動で「制限あり」に変更される事例。設定→アプリ→対象アプリ→バッテリー→「制限なし」へ戻す</li>
-        <li><strong>戻る操作無反応・画面ホワイトアウト</strong> <span class="vstate v">VERIFIED</span> — 対策: 保護フィルム感度確認 → ジェスチャー設定再確認 → 月例パッチ適用</li>
-        <li><strong>位置情報が飛ぶ</strong> <span class="vstate u">UNVERIFIED</span> — 2026年4月に主に Pixel 10 で報告（原因不明。「省電力切替直後」との関係は確認できず）。対策: 位置情報の精度設定を確認し、最新更新を適用</li>
+        <li><strong>戻る操作無反応・画面ホワイトアウト</strong> <span class="vstate v">VERIFIED</span> — 対策: 保護フィルム感度確認 → ジェスチャー設定再確認 → 月例パッチ適用。修正状況: 戻る操作は 2025年8月に公式修正（7〜9 系） <span class="vstate v">VERIFIED</span>。画面が白くなる方の修正記載はなし</li>
+        <li><strong>位置情報が飛ぶ</strong> <span class="vstate u">UNVERIFIED</span> — 2026年4月に主に Pixel 10 で報告（原因不明。「省電力切替直後」との関係は確認できず）。対策: 位置情報の精度設定を確認し、最新更新を適用。修正状況: 2026年6月に「通話中の GPS のずれ」を公式修正（10 系・10a） <span class="vstate v">VERIFIED</span>。同じ原因かは未公表</li>
+        <li><strong>待機中に電池が大きく減る（2026年3月の更新から）</strong> <span class="vstate v">VERIFIED</span> — GPS の部品が眠らず、端末が深く眠れない。修正状況: 10a と 9・10 系は 2026年7月、8a / 9a は 9月の更新で修正と Google が発表。6a / 7a は対象に書かれていない。更新後も変わらないという声が残る <span class="vstate u">UNVERIFIED</span></li>
+        <li><strong>再起動をくり返して使えなくなる（2026年3〜5月の更新の後）</strong> <span class="vstate v">VERIFIED</span> — Google は6月に認めたが、直す更新は示さず、サポートへの連絡を案内。対策: 更新前にフルバックアップ。起きたら、初期化の前にサポートへ連絡する</li>
       </ul>
       <p>教訓: Pixelは配信最速な分、初期バグを踏みやすい。<strong>メイン機は初回メジャー更新を2〜4週間遅らせるのが実用解。</strong></p>
     </div>
