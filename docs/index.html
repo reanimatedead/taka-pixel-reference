@@ -313,8 +313,8 @@ pre .c{color:#8FA894}
   <h2>サポート期限タイムライン</h2>
   <p class="sec-note">縦の赤線 = 今日（<span id="today-date">2026年12月31日</span>）。赤線より左で終わっているバーの端末は、セキュリティ更新が来ない＝メイン機・銀行/決済用途は不可。保証区分は 3 つ：<strong>5a以前 = 終了済み / 6a・7a = 5年 / 8a以降 = 7年</strong>。Pixel 11 系は公式期限表に掲載済み。期限は「米国 Google Store の販売開始月」が基準（日本の発売月ではない）。参考: 標準モデルの Pixel 6 / 6 Pro は<strong>更新終了</strong>（Google の公式の期限表で「更新を受け取れない機種」に移動済み。2026-12-31 確認。最後の版は2026年12月配信の CP3A.261005.002.A2 で、中身のセキュリティパッチは 2026-10-05）。</p>
   <div class="timeline">
-    <div class="today-line" id="today-line" style="left:calc(122px + (100% - 142px) * 0.4998)"></div>
-    <div class="today-label" id="today-label" style="left:calc(122px + (100% - 142px) * 0.4998)">TODAY</div>
+    <div class="today-line" id="today-line" style="left:calc(142px + (100% - 162px) * 0.4998)"></div>
+    <div class="today-label" id="today-label" style="left:calc(142px + (100% - 162px) * 0.4998)">TODAY</div>
     <div class="tl-row"><div class="tl-name">4a<small>2020/8–2023/8</small></div><div class="tl-track"><div class="tl-bar eol" style="left:4.17%;width:21.43%"><span>EOL</span></div></div></div>
     <div class="tl-row"><div class="tl-name">4a (5G)<small>2020/10–2023/11</small></div><div class="tl-track"><div class="tl-bar eol" style="left:5.36%;width:22.02%"><span>EOL</span></div></div></div>
     <div class="tl-row"><div class="tl-name">5a (5G)<small>2021/8–2024/8</small></div><div class="tl-track"><div class="tl-bar eol" style="left:11.31%;width:21.43%"><span>EOL</span></div></div></div>
@@ -690,7 +690,7 @@ fastboot devices
   if(!(pos >= 0 && pos <= 1)) return;
   document.getElementById("today-date").textContent = y + "年" + (d.getMonth() + 1) + "月" + d.getDate() + "日";
   ["today-line", "today-label"].forEach(function(id){
-    document.getElementById(id).style.left = "calc(122px + (100% - 142px) * " + pos.toFixed(4) + ")";
+    document.getElementById(id).style.left = "calc(142px + (100% - 162px) * " + pos.toFixed(4) + ")";
   });
 })();
 </script>
