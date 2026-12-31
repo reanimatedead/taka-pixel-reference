@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-20",
+  "generated_at": "2026-12-31",
   "builds": [
     {
       "build_id": "BD1A.250702.001",
@@ -7,7 +7,7 @@
       "track": "stable",
       "base_month": "2025-07",
       "release_date": "2025-08",
-      "security_patch": "2025-08-05",
+      "security_patch": "2025-07-05",
       "devices": [
         "blazer",
         "frankel",
@@ -21,8 +21,7 @@
       "official_fixes": [],
       "sources": [
         "https://developers.google.com/android/images",
-        "https://developers.google.com/android/ota",
-        "https://source.android.com/docs/security/bulletin/pixel"
+        "https://developers.google.com/android/ota"
       ],
       "verify_state": "UNVERIFIED",
       "confidence": "MULTI_SOURCE",
@@ -37,7 +36,7 @@
       "track": "stable",
       "base_month": "2025-07",
       "release_date": "2025-08",
-      "security_patch": "2025-08-05",
+      "security_patch": "2025-07-05",
       "devices": [
         "blazer",
         "frankel",
@@ -52,8 +51,7 @@
       "official_fixes": [],
       "sources": [
         "https://developers.google.com/android/images",
-        "https://developers.google.com/android/ota",
-        "https://source.android.com/docs/security/bulletin/pixel"
+        "https://developers.google.com/android/ota"
       ],
       "verify_state": "UNVERIFIED",
       "confidence": "MULTI_SOURCE",
@@ -191,7 +189,7 @@
       "track": "monthly",
       "base_month": "2025-08",
       "release_date": "2025-10",
-      "security_patch": "2025-10-05",
+      "security_patch": "2025-09-05",
       "devices": [
         "rango"
       ],
@@ -203,8 +201,7 @@
       "official_fixes": [],
       "sources": [
         "https://developers.google.com/android/images",
-        "https://developers.google.com/android/ota",
-        "https://source.android.com/docs/security/bulletin/pixel"
+        "https://developers.google.com/android/ota"
       ],
       "verify_state": "UNVERIFIED",
       "confidence": "MULTI_SOURCE",
@@ -546,7 +543,7 @@
       "track": "stable",
       "base_month": "2025-10",
       "release_date": "2026-03",
-      "security_patch": "2026-03-05",
+      "security_patch": "2025-12-05",
       "devices": [
         "stallion"
       ],
@@ -559,8 +556,7 @@
       "official_fixes": [],
       "sources": [
         "https://developers.google.com/android/images",
-        "https://developers.google.com/android/ota",
-        "https://source.android.com/docs/security/bulletin/pixel"
+        "https://developers.google.com/android/ota"
       ],
       "verify_state": "UNVERIFIED",
       "confidence": "MULTI_SOURCE",
@@ -1773,7 +1769,7 @@
       "track": "stable",
       "base_month": "2026-06",
       "release_date": "2026-08",
-      "security_patch": "2026-08-05",
+      "security_patch": "2026-06-05",
       "devices": [
         "cubs",
         "grizzly",
@@ -1788,8 +1784,7 @@
       "official_fixes": [],
       "sources": [
         "https://developers.google.com/android/images",
-        "https://developers.google.com/android/ota",
-        "https://source.android.com/docs/security/bulletin/pixel"
+        "https://developers.google.com/android/ota"
       ],
       "verify_state": "UNVERIFIED",
       "confidence": "SINGLE_SOURCE",
@@ -1801,7 +1796,7 @@
       "track": "stable",
       "base_month": "2026-06",
       "release_date": "2026-08",
-      "security_patch": "2026-08-05",
+      "security_patch": "2026-06-05",
       "devices": [
         "yogi"
       ],
@@ -1814,8 +1809,7 @@
       "official_fixes": [],
       "sources": [
         "https://developers.google.com/android/images",
-        "https://developers.google.com/android/ota",
-        "https://source.android.com/docs/security/bulletin/pixel"
+        "https://developers.google.com/android/ota"
       ],
       "verify_state": "UNVERIFIED",
       "confidence": "SINGLE_SOURCE",
@@ -1827,7 +1821,7 @@
       "track": "stable",
       "base_month": "2026-06",
       "release_date": "2026-08",
-      "security_patch": "2026-08-05",
+      "security_patch": "2026-06-05",
       "devices": [
         "cubs",
         "grizzly",
@@ -1842,8 +1836,7 @@
       "official_fixes": [],
       "sources": [
         "https://developers.google.com/android/images",
-        "https://developers.google.com/android/ota",
-        "https://source.android.com/docs/security/bulletin/pixel"
+        "https://developers.google.com/android/ota"
       ],
       "verify_state": "UNVERIFIED",
       "confidence": "SINGLE_SOURCE",
@@ -1855,7 +1848,7 @@
       "track": "stable",
       "base_month": "2026-06",
       "release_date": "2026-08",
-      "security_patch": "2026-08-05",
+      "security_patch": "2026-06-05",
       "devices": [
         "yogi"
       ],
@@ -1868,8 +1861,7 @@
       "official_fixes": [],
       "sources": [
         "https://developers.google.com/android/images",
-        "https://developers.google.com/android/ota",
-        "https://source.android.com/docs/security/bulletin/pixel"
+        "https://developers.google.com/android/ota"
       ],
       "verify_state": "UNVERIFIED",
       "confidence": "SINGLE_SOURCE",
@@ -1910,7 +1902,7 @@
       "track": "monthly",
       "base_month": "2026-09",
       "release_date": "2026-09",
-      "security_patch": "2026-09-05",
+      "security_patch": "2026-09-01",
       "devices": [
         "cubs",
         "grizzly",
@@ -1926,8 +1918,7 @@
       "official_fixes": [],
       "sources": [
         "https://developers.google.com/android/images",
-        "https://developers.google.com/android/ota",
-        "https://source.android.com/docs/security/bulletin/pixel"
+        "https://developers.google.com/android/ota"
       ],
       "verify_state": "UNVERIFIED",
       "confidence": "SINGLE_SOURCE",
@@ -2655,6 +2646,32 @@
       "confidence_sources": []
     },
     {
+      "build_id": "CP3A.261005.002.A2",
+      "os": "Android 17",
+      "track": "monthly",
+      "base_month": "2026-10",
+      "release_date": "2026-12",
+      "security_patch": "2026-10-05",
+      "devices": [
+        "oriole",
+        "raven"
+      ],
+      "region_scope": "global",
+      "parent_build_id": "CP3A.261005.002",
+      "anti_rollback": {
+        "incremented": false,
+        "note": ""
+      },
+      "official_fixes": [],
+      "sources": [
+        "https://developers.google.com/android/images",
+        "https://developers.google.com/android/ota"
+      ],
+      "verify_state": "UNVERIFIED",
+      "confidence": "SINGLE_SOURCE",
+      "confidence_sources": []
+    },
+    {
       "build_id": "CP3A.261005.005",
       "os": "Android 17",
       "track": "monthly",
@@ -2677,6 +2694,235 @@
         "tokay"
       ],
       "region_scope": "global",
+      "anti_rollback": {
+        "incremented": false,
+        "note": ""
+      },
+      "official_fixes": [],
+      "sources": [
+        "https://developers.google.com/android/images",
+        "https://developers.google.com/android/ota",
+        "https://source.android.com/docs/security/bulletin/pixel"
+      ],
+      "verify_state": "UNVERIFIED",
+      "confidence": "SINGLE_SOURCE",
+      "confidence_sources": []
+    },
+    {
+      "build_id": "CP4A.261105.040.A1",
+      "os": "Android 17",
+      "track": "qpr",
+      "base_month": "2026-11",
+      "release_date": "2026-11",
+      "security_patch": "2026-11-05",
+      "devices": [
+        "akita",
+        "blazer",
+        "bluejay",
+        "caiman",
+        "cheetah",
+        "comet",
+        "felix",
+        "frankel",
+        "husky",
+        "komodo",
+        "lynx",
+        "mustang",
+        "panther",
+        "rango",
+        "shiba",
+        "stallion",
+        "tangorpro",
+        "tegu",
+        "tokay"
+      ],
+      "region_scope": "global",
+      "parent_build_id": "CP4A.261105.040",
+      "anti_rollback": {
+        "incremented": false,
+        "note": ""
+      },
+      "official_fixes": [],
+      "sources": [
+        "https://developers.google.com/android/images",
+        "https://developers.google.com/android/ota",
+        "https://source.android.com/docs/security/bulletin/pixel"
+      ],
+      "verify_state": "UNVERIFIED",
+      "confidence": "SINGLE_SOURCE",
+      "confidence_sources": []
+    },
+    {
+      "build_id": "CP4A.261105.040.B2",
+      "os": "Android 17",
+      "track": "qpr",
+      "base_month": "2026-11",
+      "release_date": "2026-11",
+      "security_patch": "2026-11-05",
+      "devices": [
+        "cubs",
+        "grizzly",
+        "kodiak",
+        "yogi"
+      ],
+      "region_scope": "CA carriers",
+      "parent_build_id": "CP4A.261105.040",
+      "anti_rollback": {
+        "incremented": false,
+        "note": ""
+      },
+      "official_fixes": [],
+      "sources": [
+        "https://developers.google.com/android/images",
+        "https://developers.google.com/android/ota",
+        "https://source.android.com/docs/security/bulletin/pixel"
+      ],
+      "verify_state": "UNVERIFIED",
+      "confidence": "SINGLE_SOURCE",
+      "confidence_sources": []
+    },
+    {
+      "build_id": "CP4A.261105.040.D1",
+      "os": "Android 17",
+      "track": "qpr",
+      "base_month": "2026-11",
+      "release_date": "2026-11",
+      "security_patch": "2026-11-05",
+      "devices": [
+        "cubs",
+        "grizzly",
+        "kodiak",
+        "yogi"
+      ],
+      "region_scope": "global",
+      "parent_build_id": "CP4A.261105.040",
+      "anti_rollback": {
+        "incremented": false,
+        "note": ""
+      },
+      "official_fixes": [],
+      "sources": [
+        "https://developers.google.com/android/images",
+        "https://developers.google.com/android/ota",
+        "https://source.android.com/docs/security/bulletin/pixel"
+      ],
+      "verify_state": "UNVERIFIED",
+      "confidence": "SINGLE_SOURCE",
+      "confidence_sources": []
+    },
+    {
+      "build_id": "CP4A.261205.008.A2",
+      "os": "Android 17",
+      "track": "monthly",
+      "base_month": "2026-12",
+      "release_date": "2026-12",
+      "security_patch": "2026-12-05",
+      "devices": [
+        "cubs",
+        "grizzly",
+        "kodiak",
+        "yogi"
+      ],
+      "region_scope": "CA carriers",
+      "parent_build_id": "CP4A.261205.008",
+      "anti_rollback": {
+        "incremented": false,
+        "note": ""
+      },
+      "official_fixes": [],
+      "sources": [
+        "https://developers.google.com/android/images",
+        "https://developers.google.com/android/ota",
+        "https://source.android.com/docs/security/bulletin/pixel"
+      ],
+      "verify_state": "UNVERIFIED",
+      "confidence": "SINGLE_SOURCE",
+      "confidence_sources": []
+    },
+    {
+      "build_id": "CP4A.261205.008.B2",
+      "os": "Android 17",
+      "track": "monthly",
+      "base_month": "2026-12",
+      "release_date": "2026-12",
+      "security_patch": "2026-12-05",
+      "devices": [
+        "akita",
+        "bluejay",
+        "caiman",
+        "cheetah",
+        "comet",
+        "cubs",
+        "felix",
+        "grizzly",
+        "husky",
+        "kodiak",
+        "komodo",
+        "lynx",
+        "panther",
+        "shiba",
+        "tangorpro",
+        "tegu",
+        "tokay",
+        "yogi"
+      ],
+      "region_scope": "global",
+      "parent_build_id": "CP4A.261205.008",
+      "anti_rollback": {
+        "incremented": false,
+        "note": ""
+      },
+      "official_fixes": [],
+      "sources": [
+        "https://developers.google.com/android/images",
+        "https://developers.google.com/android/ota",
+        "https://source.android.com/docs/security/bulletin/pixel"
+      ],
+      "verify_state": "UNVERIFIED",
+      "confidence": "SINGLE_SOURCE",
+      "confidence_sources": []
+    },
+    {
+      "build_id": "CP4A.261205.008.B3",
+      "os": "Android 17",
+      "track": "monthly",
+      "base_month": "2026-12",
+      "release_date": "2026-12",
+      "security_patch": "2026-12-05",
+      "devices": [
+        "blazer",
+        "frankel",
+        "mustang",
+        "rango"
+      ],
+      "region_scope": "global",
+      "parent_build_id": "CP4A.261205.008",
+      "anti_rollback": {
+        "incremented": false,
+        "note": ""
+      },
+      "official_fixes": [],
+      "sources": [
+        "https://developers.google.com/android/images",
+        "https://developers.google.com/android/ota",
+        "https://source.android.com/docs/security/bulletin/pixel"
+      ],
+      "verify_state": "UNVERIFIED",
+      "confidence": "SINGLE_SOURCE",
+      "confidence_sources": []
+    },
+    {
+      "build_id": "CP4A.261205.008.B4",
+      "os": "Android 17",
+      "track": "monthly",
+      "base_month": "2026-12",
+      "release_date": "2026-12",
+      "security_patch": "2026-12-05",
+      "devices": [
+        "stallion"
+      ],
+      "region_scope": "global",
+      "parent_build_id": "CP4A.261205.008",
       "anti_rollback": {
         "incremented": false,
         "note": ""
