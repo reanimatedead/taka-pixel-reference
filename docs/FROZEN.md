@@ -26,8 +26,9 @@
    - `support.google.com/pixelphone/answer/4457705` → `pixel-update-help.html`
    - curl は `-fsSL --retry 3 --retry-delay 5 --max-time 120` + 明示 User-Agent（`taka-pixel-reference-collector/1.0`）。
    - 取得後に最小バイト数チェック（ota/images 200KB・bulletin/help 100KB）と ota.html のビルドID正規表現チェックで同意壁・bot ブロックの縮退を検知し、異常時は非 0 終了。
-2. **パース**: `scripts/parse_builds.py $(date +%F)` で `docs/dict/data/builds.json` を再生成。
-3. **検証**: `tests/test_contract.py` → `tests/test_suffix_map.py` → `tests/test_suffix_fallback.py` → `scripts/decay_warning.py` を必ず全部実行（`set -euo pipefail` のため 1 つでも FAIL すれば非 0 終了）。
+2. **セキュリティ日付**: `scripts/read_ota_patch.py $(date +%F)` が、新しいビルドだけ OTA の実物から日付を読み `data/ota-security-patch.json` に足す（2026-12-31 追加）。
+3. **パース**: `scripts/parse_builds.py $(date +%F)` で `docs/dict/data/builds.json` を再生成。
+4. **検証**: `tests/test_contract.py` → `tests/test_suffix_map.py` → `tests/test_suffix_fallback.py` → `tests/test_new_builds.py` → `scripts/decay_warning.py` を必ず全部実行（`set -euo pipefail` のため 1 つでも FAIL すれば非 0 終了）。
 - ログは `data/logs/monthly-collect-YYYY-MM-DD.log` に常に残る。
 
 起動は launchd（`launchd/com.taka.pixel-builds-monthly.plist`, Label `com.taka.pixel-builds-monthly`）:
@@ -44,7 +45,7 @@
 ## 運用方針（凍結後）
 
 - 自動収集（月 2 回）と鮮度バナーのみで運用する。
-- データは `parse_builds.py` による再生成 + 3 テストランナーの検証ゲートを通過したもののみ commit する。
+- データは `parse_builds.py` による再生成 + 4 テストランナー（2026-12-31 に 1 本追加）の検証ゲートを通過したもののみ commit する。
 - **機能追加はしない**（UI 拡張・スキーマ拡張・新ソース追加を含む）。バグ修正・データ訂正は判断ログ（`data/build-dict-decisions.md`）への記録を必須とする。
 
 ## 再開条件
@@ -61,3 +62,4 @@
 - **2026-08-25 (再凍結・条件表記の是正)**: 条件 2 を「Android 18 リリース」から「新 Android メジャー版のリリース（Android 18 等）」へ一般化した。旧表記は特定バージョンに固執し、Android 19 等の後続メジャー版で拾えなくなる proxy ずれのため。Pixel 11 系対応の更新 (Job1 の CP2A.260805.005 + .A1 収載) は完了、本日以降は再凍結状態 (月2回自動収集と鮮度バナーのみで運用)。人間承認済み。Deck 6 ラボへの二層テンプレ適用 (Job2) は本体反映済みだが、reference (PXL / DICT) への同適用は `docs/two-lens-proposed-diff.md` として提案止まりで、次回再開ゲート発動時に一括判断する。
 - **2026-11-01 (取りこぼし是正・バグ修正)**: launchd 未設置のため 9〜10 月の収集が未実行だった。手動で正規パイプラインを実行し、パーサの許可リストが CP3A（Android 17 QPR1）と CD1A（Pixel 11 系）を黙って除外していたバグを修正（69→80 件、60/60 PASS）。凍結方針は維持（機能追加なし）。詳細は判断ログ D-2026-11-01。
 - **2026-11-17 (運用方針の変更・機能追加ではない)**: 本人指示「Pixel は OS・システムアップデートがあれば随時変更し、台帳か git に記録する」。2026-11-01 の手動実行で内容は追いついていたが、常駐は未設置のままだった。対応は (1) 月 2 回収集の常駐を設置、(2) 検証ゲート通過かつ差分ありのときの自動 commit / push を `monthly_collect.sh` に追加、の 2 点。スキーマ・UI・ソースは変えていない。検知は月 2 回の見に行き方式のままなので、配信から反映まで最長で約 20 日遅れる（Google 側に通知の仕組みが無く、アクセス回数は増やさない判断）。
+- **2026-12-31 (自動収集の修理・バグ修正)**: 12/10 と 12/20 の自動収集が続けて失敗していた。track の空欄、CP4A（Android 17 QPR2）の黙った取りこぼし、「ちょうど 80 件」のテストの 3 つを直した（80→88 件）。あわせて `security_patch` を推測から OTA の実物の値に変え、公開済みの 9 件を訂正した。失敗時は通知を送る。凍結方針は維持。詳細は判断ログ D-2026-12-31。

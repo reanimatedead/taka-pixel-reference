@@ -85,8 +85,16 @@ def main():
     # 67→69: 2026-08 月例更新到達で CP2A.260805.005 と .A1 (Rogers) が追加 (2026-08-24)。
     # 69→80: 2026-11-01 収集で CP3A (2026-09/10, 3件) と Pixel 11 系 CD1A (8件) を収載。
     #   CD1A は 2026-08 から公開済みだったが SCOPE_PREFIXES 未登録で黙って除外されていた。
-    check("data: builds.json has 80 records", len(builds) == 80,
+    # 80→88: 2026-12-31。CP4A 7件と CP3A.261005.002.A2。「ちょうど N 件」だと新しい版が
+    #   出るたびに必ず落ちて自動収集が止まるので、本来の思想 (件数非減少) を 2 つに分けて固定する。
+    check("data: builds.json has >= 88 records (件数非減少)", len(builds) >= 88,
           f"actual {len(builds)}")
+    seen = json.loads(parse_builds.OTA_PATCH.read_text(encoding="utf-8"))
+    lost = sorted(set(seen) - set(builds))
+    check("data: 一度収集したビルドが 1 件も消えていない", len(seen) >= 87 and not lost,
+          f"seen={len(seen)} lost={lost}")
+    wrong = sorted(k for k, v in seen.items() if k in builds and builds[k]["security_patch"] != v)
+    check("data: security_patch が OTA 実物の値と全件一致", not wrong, str(wrong))
 
     data_expected = {
         "BP4A.251205.006.C1": "Japan",     # 2025-12 .C1

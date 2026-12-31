@@ -47,6 +47,7 @@ def main():
     # module グローバルの差し替え (実データへの書き込み防止 + フィクスチャ注入)
     parse_builds.RAW = FIXTURE
     parse_builds.OUT = out_path
+    parse_builds.OTA_PATCH = out_path.with_name("ota-security-patch.json")  # 実データを混ぜない
     parse_builds.main()
 
     doc = json.loads(out_path.read_text(encoding="utf-8"))

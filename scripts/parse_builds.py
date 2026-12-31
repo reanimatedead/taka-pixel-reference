@@ -24,6 +24,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 RAW_ROOT = REPO / "data" / "raw"
 OUT = REPO / "docs" / "dict" / "data" / "builds.json"
+OTA_PATCH = REPO / "data" / "ota-security-patch.json"  # scripts/read_ota_patch.py が作る
 
 
 def _resolve_raw_dir():
@@ -50,7 +51,11 @@ BUILD_RE = re.compile(r"^[A-Z]{2}[0-9A-Z]{2}\.[0-9]{6}\.[0-9]{3}(\.[A-Z][0-9])?$
 VARIANT_SUFFIX_RE = re.compile(r"\.[A-Z][0-9]$")
 
 # スコープ対象プレフィックス (Android 16 世代 2025-06 以降)
-SCOPE_PREFIXES = ("BP2A", "BP3A", "BP4A", "CP1A", "CP2A", "CP3A", "BD1A", "BD3A", "BD6A", "CD1A")
+SCOPE_PREFIXES = ("BP2A", "BP3A", "BP4A", "CP1A", "CP2A", "CP3A", "CP4A", "BD1A", "BD3A", "BD6A", "CD1A")
+# 上に無い列は resolve_unknown_prefixes() が扱う (黙って捨てない。判断ログ D-2026-12-31)
+MIN_MAJOR = 16        # 収載対象の下限 (Android 16 世代以降)
+MAX_KNOWN_MAJOR = 17  # これを超える版は再開条件 2 (新メジャー版) なので人が判断する
+MAINLINE_RE = re.compile(r"^[A-Z]P[1-4]A$")
 
 MONTHS = {m: i + 1 for i, m in enumerate(
     ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"])}
@@ -82,6 +87,8 @@ TRACK_TABLE = {
     # 初月 = qpr、以降 = monthly の既存外挿規則に従う (判断ログ D-2026-11-01 参照)。
     ("CP3A", "2026-09"): "qpr",
     ("CP3A", "2026-10"): "monthly",
+    # 2026-12-31 追加: CP4A = Android 17 QPR2 (2026-11 初出)。11・12 月分を黙って捨てていた。
+    ("CP4A", "2026-11"): "qpr",
     # Pixel 10 系デバイスローンチ列 (メインライン合流前のデバイス専用ビルド)
     ("BD1A", "2025-08"): "stable",   # Pixel 10/10 Pro/10 Pro XL ローンチ
     ("BD3A", "2025-08"): "stable",
@@ -221,6 +228,41 @@ SUFFIX_MONTH_MAP = {
     ("2026-07", "A1"): {"region": "Australia; Rogers",
                         "source": f"{_SNAP} '(CP2A.260705.006.A1, Jul 2026, Rogers)' + '(..., Australia)' <- {URL_OTA}"},
 }
+
+
+def major_of(ver: str) -> int:
+    """ソースの version 列 ("17.0.0") のメジャー番号。"""
+    return int(ver.split(".")[0])
+
+
+def derive_track(prefix, month):
+    """TRACK_TABLE に無い月の track。各列の初月より後 = monthly (表と同じ外挿規則)。"""
+    if (prefix, month) in TRACK_TABLE:
+        return TRACK_TABLE[(prefix, month)]
+    known = [m for p, m in TRACK_TABLE if p == prefix]
+    return "monthly" if month and known and month > min(known) else None
+
+
+def resolve_unknown_prefixes(rows):
+    """SCOPE_PREFIXES に無い列の扱いを決める。戻り値: {prefix: 初月}
+
+    既知の Android 版のメインライン列 (xP1A〜xP4A) は四半期ごとに必ず増えるので、
+    初月 = qpr として受け入れる (BP3A/BP4A/CP1A/CP3A/CP4A の 5 列すべてがこの形)。
+    新機種の列や新しい Android 版は再開条件 2・3 なので、名前を出して止める。
+    """
+    first, stop = {}, set()
+    for _, ver, bid, month, _ in rows:
+        major, prefix = major_of(ver), bid[:4]
+        if major < MIN_MAJOR or prefix in SCOPE_PREFIXES:
+            continue
+        if major <= MAX_KNOWN_MAJOR and MAINLINE_RE.match(prefix) and month:
+            first[prefix] = min(first.get(prefix, month), month)
+        else:
+            stop.add(f"{bid} (Android {major})")
+    if stop:
+        sys.exit("ERROR: 未知の列のビルドがある。SCOPE_PREFIXES と TRACK_TABLE への追加が必要: "
+                 + ", ".join(sorted(stop)))
+    return first
 
 
 def base_month_of(bid: str) -> str:
@@ -634,12 +676,16 @@ def main():
     bul_html = (RAW / "pixel-bulletin.html").read_text(encoding="utf-8", errors="replace")
 
     bulletins = parse_bulletin(bul_html)
+    ota_patch = json.loads(OTA_PATCH.read_text(encoding="utf-8")) if OTA_PATCH.is_file() else {}
+    parsed = [(URL_OTA, parse_device_tables(ota_html)), (URL_IMAGES, parse_device_tables(img_html))]
+    new_first = resolve_unknown_prefixes([r for _, rows in parsed for r in rows])
+    scope = SCOPE_PREFIXES + tuple(new_first)
 
     # build_id -> aggregate
     agg = {}
-    for src_url, html in ((URL_OTA, ota_html), (URL_IMAGES, img_html)):
-        for codename, ver, bid, month, regions in parse_device_tables(html):
-            if not bid.startswith(SCOPE_PREFIXES):
+    for src_url, rows in parsed:
+        for codename, ver, bid, month, regions in rows:
+            if not bid.startswith(scope):
                 continue
             a = agg.setdefault(bid, {
                 "devices": set(), "versions": set(), "months": set(),
@@ -664,14 +710,22 @@ def main():
         os_val = anchor["os"] if anchor else parsed_os
 
         # track: 規則表。アンカー値があれば照合。
-        parsed_track = TRACK_TABLE.get((prefix, month))
+        if prefix in new_first:
+            parsed_track = "qpr" if month == new_first[prefix] else "monthly"
+        else:
+            parsed_track = derive_track(prefix, month)
         track = anchor["track"] if anchor else parsed_track
 
         # release_date: アンカーは確定日。それ以外はソースの月精度 (YYYY-MM)。
         release_date = anchor["release_date"] if anchor else month
 
-        # security_patch: 該当月の Pixel bulletin の patch level。
-        sec = bulletins.get(month, {}).get("patch_level") if month else None
+        # security_patch: OTA の実物に書かれた値が正 (scripts/read_ota_patch.py)。
+        # 実物を読めていないときだけ該当月の Pixel bulletin で補う。ただし配信月と
+        # ビルドID の月が違う版は実物とずれることがあるので、推測せず null にする。
+        bulletin_sec = bulletins.get(month, {}).get("patch_level") if month else None
+        sec = ota_patch.get(bid)
+        if sec is None and month == base_month_of(bid):
+            sec = bulletin_sec
 
         # region_scope: ソースHTMLの変異版注記の直接パースが正。
         # devsite の正常行は必ず "(BUILD_ID, Mon YYYY[, REGION])" の月注記を持ち、
@@ -725,7 +779,7 @@ def main():
         rec["official_fixes"] = []  # 4ソースいずれも機能修正の列挙なし (decisions.md 参照)
 
         srcs = sorted(a["sources"])
-        if sec:
+        if sec and sec == bulletin_sec:
             srcs.append(URL_BULLETIN)
         rec["sources"] = srcs
 

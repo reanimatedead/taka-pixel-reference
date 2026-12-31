@@ -530,3 +530,44 @@ ota/images/bulletin を含まない検証用取得物が誤って最新スナッ
 
 ### 変更対象
 - scripts/parse_builds.py / tests/test_suffix_map.py / docs/dict/data/builds.json / status.json / entries.json（PXD-0003）/ docs/index.html / docs/data/pixel-lineup.json / data/sources.md / docs/FROZEN.md
+
+## D-2026-12-31 — 自動収集の連続失敗（12/10・12/20）の修理と、セキュリティ日付の訂正
+
+### 何が起きていたか
+- 12/10 と 12/20 の自動収集は、取得とパースまで成功し、契約テスト `track in [...]` で落ちて commit / push されなかった。知らせも出なかった。
+- 原因は 3 つ重なっていた。
+  1. **空欄**: `TRACK_TABLE` が月ごとの手書きで、`CP3A` の 2026-12 が無かった。12/2 に Pixel 6 / 6 Pro だけへ配られた `CP3A.261005.002.A2`（ビルドID は 10 月、配信は 12 月）の track が null になった。
+  2. **黙った取りこぼし（再発）**: `SCOPE_PREFIXES` に `CP4A`（Android 17 QPR2。2026-11 初出）が無く、11・12 月の 7 件を警告なしに捨てていた。D-2026-11-01 で「再発防止の残課題」とした物がそのまま起きた。11/20 の自動 commit は成功扱いだったが、この時点で `CP4A.261105.040.*` 3 件が抜けていた。
+  3. **テストの固定値**: `builds.json has 80 records`（ちょうど 80 件）。新しい版が出るたびに必ず落ちる作りで、1 と 2 を直しても次で止まる。
+- 調べる途中で **公開済みの誤り** も見つかった。`security_patch` は「配信月の Pixel Bulletin」を当てはめた推測で、OTA の実物（`META-INF/com/android/metadata` の `post-security-patch-level`）と 87 件中 10 件が違った。うち 9 件は公開中だった。残り 1 件（`CP3A.261005.002.A2`）は、1 だけ直していたら「2026-12-05」という誤った日付で公開されていた（実物は 2026-10-05）。
+
+| ビルド | 旧（推測） | 正（OTA 実物） |
+|---|---|---|
+| BD1A.250702.001 / .A3 | 2025-08-05 | 2025-07-05 |
+| BD3A.250808.001 | 2025-10-05 | 2025-09-05 |
+| BD6A.251031.001.A4 | 2026-03-05 | 2025-12-05 |
+| CD1A.260618.001.A7 / .A9 / .C2 / .C3 | 2026-08-05 | 2026-06-05 |
+| CD1A.260905.001.B1 | 2026-09-05 | 2026-09-01 |
+| CP3A.261005.002.A2（未公開） | 2026-12-05 | 2026-10-05 |
+
+### 判断（バグ修正・データ訂正）
+- 表に無い後の月は「各列の初月より後 = monthly」を計算で出す（表に書いてあった外挿規則と同じ）。
+- 表に無い列は捨てない。既知の Android 版のメインライン列（`xP1A`〜`xP4A`）は初月 = qpr として受け入れる。新機種の列と新しい Android 版は再開条件 2・3 に当たるので、ビルドID を出して非 0 終了する。
+- `security_patch` は OTA の実物の値を正とする（`scripts/read_ota_patch.py` → `data/ota-security-patch.json`）。読めないときは、配信月とビルドID の月が同じ版だけ Bulletin で補い、違う版は null（ページでは「不明」）にする。
+  - 新しいサイトを足したのではなく、すでに読んでいる OTA ページが指すファイルの中を読む。約 2GB の zip は落とさず、HTTP Range で目次と 1 ファイルだけを読む。同じビルドは 2 度読まない。
+- 件数テストは「ちょうど」から「88 件以上」＋「一度収集したビルドが 1 件も消えていない」＋「日付が実物と全件一致」に変えた（緩めたのではなく、見る点を 1 つから 3 つに増やした）。
+- 失敗したら本人の通知（ntfy）へ送る。送り先は Mac の設定ファイルにだけあり、このリポジトリには書かない。
+- 地域表記 `CA carriers` はソース原文のまま残した（推測で正規化しない方針を維持）。
+- 先に `tests/test_new_builds.py`（12 項目）を書き、直す前は 1/12、直した後は 12/12 を確認した。
+
+### 残る限界
+- 新機種（Pixel 11a・12 など）と新しい Android 版（18）が出た回は、設計どおり止まって知らせる。表への追加が要る。
+- 見に行くのは月 2 回のままなので、配信から反映まで最長で約 20 日遅れる。
+
+### 出典
+- https://developers.google.com/android/ota / https://developers.google.com/android/images（data/raw/2026-12-31/ は Mac 上だけに保存。Google のページに埋め込まれた API キーを secret-guard が検知するため commit しない）と、そこから配られている OTA zip の metadata
+- https://source.android.com/docs/security/bulletin/pixel
+- https://www.droid-life.com/2026/12/02/december-pixel-update-download-phone-release/（Pixel 6 / 6 Pro は 10 月版の改訂 `A2`、他機種は QPR2 の次の 12 月更新）
+
+### 変更対象
+- scripts/parse_builds.py / scripts/read_ota_patch.py（新規）/ scripts/monthly_collect.sh / tests/test_new_builds.py（新規）/ tests/test_suffix_map.py / tests/test_suffix_fallback.py / data/ota-security-patch.json（新規）/ docs/dict/data/builds.json / status.json / docs/FROZEN.md
